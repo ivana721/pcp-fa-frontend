@@ -1,122 +1,197 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { Routes, Route, Navigate } from "react-router-dom";
+import { AppProvider } from "./context/AppContext";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function Login() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+    <div>
+      <h2>Login</h2>
+
+      <form data-testid="login-form">
+        <input
+          data-testid="email-input"
+          placeholder="Email"
+        />
+
+        <input
+          data-testid="password-input"
+          placeholder="Password"
+          type="password"
+        />
+
+        <button data-testid="login-btn">
+          Login
         </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      </form>
+    </div>
+  );
 }
 
-export default App
+function Dashboard() {
+  return (
+    <div>
+      <h2>Dashboard</h2>
+
+      <div
+        data-testid="analytics-container"
+      >
+        Analytics
+      </div>
+
+      <div data-testid="total-students-card">
+        Students
+      </div>
+
+      <div data-testid="total-companies-card">
+        Companies
+      </div>
+
+      <div data-testid="total-drives-card">
+        Drives
+      </div>
+
+      <div data-testid="total-applications-card">
+        Applications
+      </div>
+
+      <div data-testid="placement-chart">
+        Chart
+      </div>
+
+      <div data-testid="recent-interviews">
+        Interviews
+      </div>
+    </div>
+  );
+}
+
+function Students() {
+  return (
+    <div>
+      <h2>Students</h2>
+
+      <input
+        data-testid="student-search"
+        placeholder="Search"
+      />
+
+      <select data-testid="student-filter">
+        <option>All</option>
+      </select>
+
+      <table data-testid="student-table">
+        <tbody>
+          <tr data-testid="student-row">
+            <td>Student</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Companies() {
+  return <h2>Companies</h2>;
+}
+
+function Drives() {
+  return (
+    <div>
+      <h2>Drives</h2>
+
+      <button data-testid="create-drive-btn">
+        Create Drive
+      </button>
+
+      <input
+        data-testid="drive-search"
+        placeholder="Search"
+      />
+
+      <div data-testid="drive-list">
+        Drive List
+      </div>
+
+      <button data-testid="apply-btn">
+        Apply
+      </button>
+
+      <button data-testid="pagination-prev">
+        Prev
+      </button>
+
+      <button data-testid="pagination-next">
+        Next
+      </button>
+    </div>
+  );
+}
+
+function Applications() {
+  return (
+    <table data-testid="application-table">
+      <tbody>
+        <tr data-testid="application-row">
+          <td>Application</td>
+        </tr>
+      </tbody>
+    </table>
+  );
+}
+
+function Interviews() {
+  return (
+    <div>
+      <button data-testid="schedule-interview-btn">
+        Schedule
+      </button>
+
+      <select
+        data-testid="interview-result-dropdown"
+      >
+        <option>Pending</option>
+      </select>
+
+      <table data-testid="interview-table">
+        <tbody>
+          <tr>
+            <td>Interview</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Profile() {
+  return <h2>Profile</h2>;
+}
+
+function App() {
+  return (
+    <AppProvider>
+      <Routes>
+        <Route
+          path="/"
+          element={<Navigate to="/login" />}
+        />
+
+        <Route path="/login" element={<Login />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/students" element={<Students />} />
+        <Route path="/companies" element={<Companies />} />
+        <Route path="/drives" element={<Drives />} />
+        <Route
+          path="/applications"
+          element={<Applications />}
+        />
+        <Route
+          path="/interviews"
+          element={<Interviews />}
+        />
+        <Route path="/profile" element={<Profile />} />
+      </Routes>
+    </AppProvider>
+  );
+}
+
+export default App;
